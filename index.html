@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[NOM_ENTREPRISE] - Plombier Chauffagiste à [VILLE] | Dépannage 24h/24</title>
+  <meta name="description" content="[NOM_ENTREPRISE], artisan certifié à [VILLE]. Installation plomberie, dépannage 24h/24, mise aux normes, chauffage. Intervention rapide. Devis gratuit.">
+  
+  <!-- FAVICON ROBUSTE (Clé à molette) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Ctext%20y=%22.9em%22%20font-size=%2290%22%3E%F0%9F%94%A7%3C/text%3E%3C/svg%3E">
+
+  <!-- POLICES OBLIGATOIRES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- LIBRAIRIES EXTERNES (Remplacement des assets locaux KPC) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- SCHEMA.ORG -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Plumber",
+    "name": "[NOM_ENTREPRISE]",
+    "telephone": "+33000000000",
+    "priceRange": "€€",
+    "address": { "@type": "PostalAddress", "addressLocality": "[VILLE]", "addressCountry": "FR" }
+  }
+  </script>
+
+  <!-- GOOGLE ANALYTICS -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer ||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+  </script>
+
+  <style>
+    /* =========================================
+       THÈME KPC ELEC REPRODUIT & ADAPTÉ
+       ========================================= */
+    :root {
+      --primary-color: #e85c2b; /* Orange/Rouge KPC */
+      --secondary-color: #0a192f; /* Bleu Nuit KPC */
+      --text-color: #4b5563;
+      --bg-light: #f8fafc;
+      --transition: all 0.3s ease;
+    }
+
+    body { font-family: 'Lora', serif; color: var(--text-color); overflow-x: hidden; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Barlow Condensed', sans-serif; color: var(--secondary-color); font-weight: 700; text-transform: uppercase; }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; padding: 0; margin: 0; }
+    .sp1 { padding: 80px 0; }
+    .sp2 { padding: 60px 0; }
+
+    /* ================= HEADER / NAV ================= */
+    .header { background: #fff; box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: fixed; width: 100%; top: 0; z-index: 999; padding: 15px 0; transition: var(--transition); }
+    .header-elements { display: flex; justify-content: space-between; align-items: center; }
+    .site-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--secondary-color); letter-spacing: 1px; }
+    .site-logo span { color: var(--primary-color); }
+    .main-menu ul { display: flex; gap: 30px; }
+    .main-menu a { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--secondary-color); }
+    .main-menu a:hover { color: var(--primary-color); }
+
+    /* BOUTONS STRICTS */
+    .header-btn7 { background: var(--primary-color); color: #fff !important; padding: 12px 25px; border-radius: 4px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--primary-color); }
+    .header-btn7:hover { background: transparent; color: var(--primary-color) !important; }
+    .header-btn8 { background: transparent; color: var(--secondary-color) !important; padding: 12px 25px; border-radius: 4px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--border-color); border: 2px solid var(--secondary-color);}
+    .header-btn8:hover { background: var(--secondary-color); color: #fff !important; }
+
+    /* MOBILE HEADER */
+    .mobile-header { background: #fff; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000; }
+    .mobile-header-elements { display: flex; justify-content: space-between; align-items: center; }
+    .mobile-nav-icon { font-size: 1.5rem; color: var(--secondary-color); cursor: pointer; }
+    .mobile-sidebar { position: fixed; top: 0; right: -100%; width: 300px; height: 100vh; background: #fff; box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 1001; transition: var(--transition); overflow-y: auto; padding: 20px; }
+    .mobile-sidebar.active { right: 0; }
+    .menu-close { text-align: right; font-size: 1.5rem; cursor: pointer; color: var(--secondary-color); margin-bottom: 20px; }
+    .mobile-nav-list li { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .mobile-nav-list a { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--secondary-color); }
+
+    /* ================= HERO (KPC Style) ================= */
+    .hero-section { margin-top: 80px; padding: 80px 0; background: var(--bg-light); position: relative; overflow: hidden; }
+    .hero-text h5 { color: var(--primary-color); letter-spacing: 2px; margin-bottom: 15px; }
+    .hero-text h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 30px; }
+    .hero-stats { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; margin-top: 30px; border-bottom: 4px solid var(--primary-color); }
+    .hero-stats h3 { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 5px; }
+    .hero-stats p { font-size: 0.9rem; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-weight: 600; margin: 0; }
+    
+    /* Image Hero Set Alk 1 */
+    .hero-img-wrap { position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    .hero-img-wrap img { width: 100%; height: 500px; object-fit: cover; }
+
+    /* ================= ABOUT / COUNTERS ================= */
+    .about-section { padding: 80px 0; }
+    .about-header h5 { color: var(--primary-color); letter-spacing: 2px; }
+    .about-header h2 { font-size: 2.8rem; margin-bottom: 20px; }
+    .counter-box { background: #fff; border: 1px solid #eee; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px; transition: var(--transition); border-bottom: 3px solid transparent;}
+    .counter-box:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.05); transform: translateY(-5px); border-bottom-color: var(--primary-color);}
+    .counter-box h2 { font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 5px; }
+    .counter-box p { font-size: 0.9rem; margin: 0; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-weight: 600; color: var(--text-color); }
+    
+    /* Photo Alk 5 */
+    .about-image { border-radius: 8px; overflow: hidden; height: 100%; min-height: 400px;}
+    .about-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ================= TABS (Mission / Vision / Objectifs) ================= */
+    .mission-section { background: var(--bg-light); padding: 80px 0; }
+    .nav-pills { justify-content: center; margin-bottom: 40px; gap: 15px; }
+    .nav-pills .nav-link { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; color: var(--secondary-color); background: #fff; border: 1px solid #eee; padding: 12px 30px; border-radius: 4px; }
+    .nav-pills .nav-link.active { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+    .tab-content-box { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+    /* ================= PROJETS (Set Alk - 4 Photos) ================= */
+    .projects-section { padding: 80px 0; }
+    .photos-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .photos-band figure { margin: 0; position: relative; overflow: hidden; border-radius: 8px; height: 250px; }
+    .photos-band img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .photos-band figure:hover img { transform: scale(1.1); }
+    .photos-band figcaption { position: absolute; bottom: 0; left: 0; width: 100%; padding: 15px; background: linear-gradient(transparent, rgba(10,25,47,0.9)); color: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ================= TESTIMONIALS & FAQ ================= */
+    .testimonials-section { background: var(--secondary-color); padding: 80px 0; color: #fff; }
+    .testimonials-section h2, .testimonials-section h5 { color: #fff; }
+    .testi-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 30px; border-radius: 8px; margin-bottom: 20px; }
+    .testi-stars { color: var(--primary-color); margin-bottom: 15px; }
+    .testi-text { font-style: italic; color: #cbd5e1; margin-bottom: 20px; }
+    .testi-author { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; }
+
+    .accordion-button { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.2rem; text-transform: uppercase; color: var(--secondary-color); padding: 20px; }
+    .accordion-button:not(.collapsed) { background-color: rgba(232,92,43,0.1); color: var(--primary-color); box-shadow: none; }
+    .accordion-button:focus { box-shadow: none; border-color: rgba(0,0,0,0.1); }
+    .accordion-body { color: var(--text-color); padding: 20px; line-height: 1.8; }
+
+    /* ================= CONTACT & FOOTER ================= */
+    .contact-section { padding: 80px 0; background: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1600&q=80') center/cover fixed; position: relative; }
+    .contact-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,25,47,0.9); }
+    .contact-form-box { background: #fff; padding: 40px; border-radius: 8px; position: relative; z-index: 2; box-shadow: 0 20px 50px rgba(0,0,0,0.2); border-top: 5px solid var(--primary-color);}
+    .form-control { padding: 12px 15px; border-radius: 4px; border: 1px solid #ddd; margin-bottom: 15px; font-family: 'Lora', serif; }
+    .form-control:focus { border-color: var(--primary-color); box-shadow: none; }
+
+    .footer { background: var(--secondary-color); padding: 60px 0 20px; color: #94a3b8; }
+    .footer h3 { color: #fff; font-size: 1.5rem; margin-bottom: 20px; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: #94a3b8; font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; text-transform: uppercase; }
+    .footer-links a:hover { color: var(--primary-color); }
+    .contact-info-single { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+    .contact-info-icon { background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--primary-color); }
+    .copyright { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 20px; text-align: center; font-size: 0.9rem; }
+
+    /* ================= FONCTIONNALITÉS ABSOLUES ================= */
+    .cookie-banner { position: fixed; bottom: 0; width: 100%; background: var(--secondary-color); color: #fff; padding: 15px 20px; z-index: 9999; display: flex; justify-content: space-between; align-items: center; font-family: 'Lora', serif; font-size: 0.9rem; }
+    .cookie-banner button { padding: 8px 15px; border-radius: 4px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; border: none; cursor: pointer; margin-left: 10px; }
+    .btn-accept { background: var(--primary-color); color: #fff; }
+    .btn-refuse { background: transparent; color: #fff; border: 1px solid #555 !important; }
+
+    .rappel-bubble { position: fixed; bottom: 100px; right: 20px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 280px; z-index: 9998; display: none; border: 1px solid #eee; }
+    .rappel-toggle { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: var(--primary-color); border-radius: 50%; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 15px rgba(232,92,43,0.4); z-index: 9997; animation: pulse 2s infinite; display: flex; align-items: center; justify-content: center;}
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(232,92,43,0.4); } 70% { box-shadow: 0 0 0 15px rgba(232,92,43,0); } 100% { box-shadow: 0 0 0 0 rgba(232,92,43,0); } }
+
+    @media (max-width: 991px) {
+      .photos-band { grid-template-columns: 1fr 1fr; }
+      .hero-text h1 { font-size: 3rem; }
+    }
+    @media (max-width: 767px) {
+      .photos-band { grid-template-columns: 1fr; }
+      .hero-text h1 { font-size: 2.5rem; }
+      .nav-pills { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BANDEAU COOKIE -->
+  <div class="cookie-banner" id="cookie-banner">
+    <div>🍪 Ce site utilise Google Analytics. Aucune donnée personnelle n'est revendue.</div>
+    <div>
+      <button class="btn-refuse" onclick="refuserCookies()">Refuser</button>
+      <button class="btn-accept" onclick="accepterCookies()">Accepter</button>
+    </div>
+  </div>
+
+  <!-- BULLE DE RAPPEL -->
+  <div class="rappel-bubble" id="rappel-bubble">
+    <button onclick="document.getElementById('rappel-bubble').style.display='none'" style="position:absolute;top:10px;right:10px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:#999;">✕</button>
+    <h5 style="color:var(--secondary-color);margin-bottom:10px;">Être rappelé</h5>
+    <p style="font-size:0.85rem;margin-bottom:15px;">Laissez votre numéro, notre artisan vous recontacte rapidement.</p>
+    <input type="text" id="r-nom" class="form-control" placeholder="Votre prénom">
+    <input type="tel" id="r-tel" class="form-control" placeholder="06 XX XX XX XX">
+    <button class="header-btn7 w-100 justify-content-center" id="r-btn" onclick="envoyerRappel()">Rappelez-moi</button>
+    <div id="r-status" style="display:none;margin-top:10px;font-size:0.85rem;text-align:center;font-weight:bold;"></div>
+  </div>
+  <button class="rappel-toggle" onclick="document.getElementById('rappel-bubble').style.display='block'">
+    <i class="fa-solid fa-phone"></i>
+  </button>
+
+  <!-- DESKTOP HEADER -->
+  <header class="header d-none d-lg-block">
+    <div class="container">
+      <div class="header-elements">
+        <div class="site-logo">
+          <a href="#">[NOM_ENTREPRISE]</a>
+        </div>
+        <div class="main-menu">
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#propos">À propos</a></li>
+            <li><a href="#services">Prestations</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="btn-area">
+          <a href="tel:[TELEPHONE]" class="header-btn7">Appeler maintenant <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE HEADER -->
+  <div class="mobile-header d-block d-lg-none">
+    <div class="mobile-header-elements">
+      <div class="site-logo">
+        <a href="#">[NOM_ENTREPRISE]</a>
+      </div>
+      <div class="mobile-nav-icon" onclick="document.getElementById('mobile-sidebar').classList.add('active')">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE SIDEBAR -->
+  <div class="mobile-sidebar" id="mobile-sidebar">
+    <div class="menu-close" onclick="document.getElementById('mobile-sidebar').classList.remove('active')">
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#accueil" onclick="document.getElementById('mobile-sidebar').classList.remove('active')">Accueil</a></li>
+      <li><a href="#propos" onclick="document.getElementById('mobile-sidebar').classList.remove('active')">À propos</a></li>
+      <li><a href="#services" onclick="document.getElementById('mobile-sidebar').classList.remove('active')">Prestations</a></li>
+      <li><a href="#avis" onclick="document.getElementById('mobile-sidebar').classList.remove('active')">Avis</a></li>
+      <li><a href="#contact" onclick="document.getElementById('mobile-sidebar').classList.remove('active')">Contact</a></li>
+    </ul>
+    <div class="mt-4">
+      <a href="tel:[TELEPHONE]" class="header-btn7 w-100 justify-content-center">Appeler maintenant <i class="fa-solid fa-phone"></i></a>
+      <a href="#contact" class="header-btn8 w-100 justify-content-center mt-2" onclick="document.getElementById('mobile-sidebar').classList.remove('active')">Devis gratuit <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="accueil">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 hero-text" data-aos="fade-right">
+          <h5>Artisan Plombier à [VILLE]</h5>
+          <h1>Votre partenaire <br><span style="color:var(--primary-color)">de confiance</span> <br>depuis des années</h1>
+          <p class="mb-4">Intervention rapide, devis gratuit, garantie sur installation, pièces, main d'oeuvre et déplacements.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="tel:[TELEPHONE]" class="header-btn7">Appeler maintenant</a>
+            <a href="#contact" class="header-btn8">Devis gratuit</a>
+          </div>
+          
+          <div class="row mt-4">
+            <div class="col-6">
+              <div class="hero-stats">
+                <h3><span class="counter">100</span>%</h3>
+                <p>Note Google</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="hero-stats">
+                <h3><span class="counter">24</span>h</h3>
+                <p>Intervention</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 mt-5 mt-lg-0" data-aos="fade-left">
+          <div class="hero-img-wrap">
+            <!-- Set Alk Hero -->
+            <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1600&q=80" alt="Dépannage plomberie">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & COUNTERS -->
+  <section class="about-section" id="propos">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 about-header" data-aos="fade-right">
+          <h5>À propos de nous</h5>
+          <h2>Une expertise <span style="color:var(--primary-color)">reconnue</span> et certifiée</h2>
+          <p class="mb-4">Entreprise de plomberie générale, spécialisée dans l'installation, la rénovation et le dépannage à [VILLE] et dans toute la région. Nous garantissons des interventions rapides, une qualité irréprochable et un service client exceptionnel.</p>
+          
+          <div class="row">
+            <div class="col-6">
+              <div class="counter-box">
+                <h2><span class="counter">100</span>%</h2>
+                <p>Clients Satisfaits</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="counter-box">
+                <h2><span class="counter">24</span>/7</h2>
+                <p>Disponibilité</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 mt-4 mt-lg-0" data-aos="fade-left">
+          <div class="about-image">
+            <!-- Set Alk Artisan -->
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=700&q=80" alt="Artisan Plombier">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABS MISSION / SERVICES -->
+  <section class="mission-section" id="services">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h5 style="color:var(--primary-color);letter-spacing:2px;">Notre Mission</h5>
+        <h2>Des services audacieux et <span style="color:var(--primary-color)">sur-mesure</span></h2>
+      </div>
+
+      <ul class="nav nav-pills" id="pills-tab" role="tablist" data-aos="zoom-in">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="pills-depannage-tab" data-bs-toggle="pill" data-bs-target="#pills-depannage" type="button" role="tab">Dépannage Urgence</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="pills-renovation-tab" data-bs-toggle="pill" data-bs-target="#pills-renovation" type="button" role="tab">Rénovation & Sanitaire</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="pills-chauffage-tab" data-bs-toggle="pill" data-bs-target="#pills-chauffage" type="button" role="tab">Chauffe-eau & Chauffage</button>
+        </li>
+      </ul>
+
+      <div class="tab-content mt-4" id="pills-tabContent" data-aos="fade-up">
+        <!-- Tab 1 -->
+        <div class="tab-pane fade show active" id="pills-depannage" role="tabpanel">
+          <div class="tab-content-box">
+            <h3>Intervention express pour vos urgences</h3>
+            <p>Notre mission est de sécuriser votre logement face aux dégâts des eaux. Nous intervenons rapidement pour la <strong>recherche de fuite</strong>, le colmatage de canalisations percées, et le débouchage de siphons ou tuyauteries.</p>
+            <p>Nous nous engageons à fournir un diagnostic clair et un devis transparent avant toute réparation d'urgence.</p>
+            <a href="#contact" class="header-btn7 mt-3">Demander un devis <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <!-- Tab 2 -->
+        <div class="tab-pane fade" id="pills-renovation" role="tabpanel">
+          <div class="tab-content-box">
+            <h3>Conception et pose de vos sanitaires</h3>
+            <p>De la création complète de salle de bain à la pose d'une douche à l'italienne, nous gérons l'ensemble des raccordements en eau. Remplacement de vos anciens WC (classiques ou suspendus), changement de robinetterie et réfection des joints d'étanchéité.</p>
+            <p>Notre vision est de devenir votre interlocuteur unique pour un espace sanitaire fiable et moderne.</p>
+            <a href="#contact" class="header-btn7 mt-3">Demander un devis <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <!-- Tab 3 -->
+        <div class="tab-pane fade" id="pills-chauffage" role="tabpanel">
+          <div class="tab-content-box">
+            <h3>Votre confort thermique garanti</h3>
+            <p>Vous n'avez plus d'eau chaude ? Nous diagnostiquons la panne de votre cumulus et procédons au <strong>remplacement ou à l'installation de votre chauffe-eau</strong> dans les plus brefs délais.</p>
+            <p>Nous assurons également l'entretien de vos installations existantes pour prolonger leur durée de vie.</p>
+            <a href="#contact" class="header-btn7 mt-3">Demander un devis <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS (Photos Band Set Alk) -->
+  <section class="projects-section bg-white">
+    <div class="container mb-5 text-center" data-aos="fade-up">
+      <h5 style="color:var(--primary-color);letter-spacing:2px;">Nos Réalisations</h5>
+      <h2>Des projets qui parlent <span style="color:var(--primary-color)">d'eux-mêmes</span></h2>
+    </div>
+    <div class="photos-band" data-aos="fade-up">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Chaudière" loading="lazy">
+        <figcaption>Systèmes Thermiques</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80" alt="Salle de Bain" loading="lazy">
+        <figcaption>Rénovation Sanitaire</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Outils" loading="lazy">
+        <figcaption>Intervention Soignée</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600&q=80" alt="Fuite" loading="lazy">
+        <figcaption>Dépannage Rapide</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="avis">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4" data-aos="fade-right">
+          <h5 style="letter-spacing:2px;">Témoignages</h5>
+          <h2 style="font-size:3rem;margin-bottom:20px;">Histoires de clients <br><span style="color:var(--primary-color)">satisfaits</span></h2>
+          <p class="mb-4">Découvrez pourquoi nos clients nous font confiance pour leurs travaux de plomberie à [VILLE].</p>
+          <a href="tel:[TELEPHONE]" class="header-btn7">Appeler maintenant</a>
+        </div>
+        <div class="col-lg-8 mt-5 mt-lg-0" data-aos="fade-left">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="testi-card">
+                <div class="testi-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testi-text">"Intervention très professionnelle. Notre artisan a su m'expliquer clairement les travaux à réaliser et respecter parfaitement les délais. Je recommande vivement !"</p>
+                <div class="testi-author">Marie D.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="testi-card">
+                <div class="testi-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testi-text">"Dépannage d'urgence résolu en moins de 2 heures ! Très réactif, travail propre et tarifs transparents. Un vrai professionnel. Merci pour votre sérieux."</p>
+                <div class="testi-author">Claire L.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sp1 bg-light">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h5 style="color:var(--primary-color);letter-spacing:2px;">FAQ</h5>
+        <h2>Questions <span style="color:var(--primary-color)">Fréquentes</span></h2>
+      </div>
+      <div class="row">
+        <div class="col-lg-8 m-auto">
+          <div class="accordion" id="accordionFAQ">
+            
+            <div class="accordion-item mb-3 border-0 shadow-sm" data-aos="fade-up">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#col1">
+                  Quels sont vos délais d'intervention pour une fuite ?
+                </button>
+              </h2>
+              <div id="col1" class="accordion-collapse collapse show" data-bs-parent="#accordionFAQ">
+                <div class="accordion-body">Nous considérons les fuites d'eau comme des urgences absolues. Nous faisons notre maximum pour intervenir dans l'heure ou dans la demi-journée pour sécuriser votre installation.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item mb-3 border-0 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#col2">
+                  Proposez-vous des devis gratuits ?
+                </button>
+              </h2>
+              <div id="col2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                <div class="accordion-body">Oui, pour toutes vos demandes de rénovation, de création de salle de bain ou de remplacement de chauffe-eau, nous établissons un devis détaillé, gratuit et sans engagement.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item mb-3 border-0 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#col3">
+                  Intervenez-vous sur les chauffe-eaux ?
+                </button>
+              </h2>
+              <div id="col3" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                <div class="accordion-body">Absolument. Nous diagnostiquons les pannes de cumulus (thermostat, résistance, fuite de cuve) et procédons au remplacement rapide de votre ballon d'eau chaude.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 text-white" data-aos="fade-right">
+          <h5 style="color:var(--primary-color);letter-spacing:2px;">Contact</h5>
+          <h2 style="font-size:3rem;color:#fff;margin-bottom:20px;">Prêt à sécuriser <br>votre installation ?</h2>
+          <p class="mb-4">Profitez de notre expertise pour vos projets d'installation, rénovation et dépannage à [VILLE]. Devis gratuit et intervention rapide garantie.</p>
+          
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div style="background:var(--primary-color);width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.2rem;">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div>
+              <p class="m-0" style="color:#cbd5e1;font-size:0.9rem;">Appelez-nous directement</p>
+              <h4 class="m-0" style="color:#fff;">[TELEPHONE]</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="contact-form-box">
+            <h3 style="color:var(--secondary-color);margin-bottom:20px;">Demander un Devis</h3>
+            <div class="row">
+              <div class="col-md-6">
+                <input type="text" id="f-nom" class="form-control" placeholder="Nom complet *" required>
+              </div>
+              <div class="col-md-6">
+                <input type="tel" id="f-tel" class="form-control" placeholder="Téléphone *" required>
+              </div>
+              <div class="col-md-12">
+                <select id="f-type" class="form-control">
+                  <option value="Urgence Fuite">Urgence Fuite / Dépannage</option>
+                  <option value="Rénovation Salle de bain">Rénovation Salle de bain</option>
+                  <option value="Chauffe-eau">Problème Chauffe-eau</option>
+                  <option value="Sanitaires / WC">Sanitaires / WC</option>
+                  <option value="Autre demande">Autre demande</option>
+                </select>
+              </div>
+              <div class="col-md-12">
+                <textarea id="f-msg" class="form-control" rows="4" placeholder="Décrivez votre besoin..."></textarea>
+              </div>
+              <div class="col-md-12 mt-3">
+                <button id="form-btn" class="header-btn7 w-100 justify-content-center" onclick="envoyerDevis()">Envoyer ma demande <i class="fa-solid fa-paper-plane"></i></button>
+                <div id="form-status" style="display:none;margin-top:15px;text-align:center;font-weight:bold;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <div class="site-logo mb-3" style="color:#fff;">[NOM_ENTREPRISE]</div>
+          <p>Notre mission est de sécuriser chaque étape, d'apaiser vos inquiétudes et de vous offrir l'assurance technique indispensable pour concrétiser vos projets de plomberie et rénovation.</p>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+          <h3>Nos Services</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Dépannage Urgence</a></li>
+            <li><a href="#services">Recherche de Fuite</a></li>
+            <li><a href="#services">Chauffe-Eau</a></li>
+            <li><a href="#services">Création Salle de Bain</a></li>
+            <li><a href="#services">Sanitaires & WC</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h3>Contactez-nous</h3>
+          <div class="contact-info-single">
+            <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+            <a href="tel:[TELEPHONE]" style="color:#fff;font-family:'Barlow Condensed', sans-serif;font-size:1.2rem;">[TELEPHONE]</a>
+          </div>
+          <div class="contact-info-single">
+            <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <span style="color:#fff;font-family:'Barlow Condensed', sans-serif;font-size:1.2rem;">[ADRESSE], <br>[CODE_POSTAL] [VILLE]</span>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© 2026 [NOM_ENTREPRISE] — [VILLE]. Tous droits réservés.</p>
+        <p style="font-size:0.75rem;opacity:0.6;margin-top:5px;">Responsable de publication : Notre artisan · Hébergement : Netlify, Inc. — San Francisco, CA · Conception : Alinead</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT BOOTSTRAP CDN (Pour Tabs & Accordion) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SCRIPT AOS CDN -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialisation AOS
+    AOS.init({ once: true, offset: 50 });
+
+    // Header Sticky Effect
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('.header');
+      if(window.scrollY > 50) {
+        header.style.padding = '10px 0';
+        header.style.background = 'rgba(255,255,255,0.98)';
+      } else {
+        header.style.padding = '15px 0';
+        header.style.background = '#fff';
+      }
+    });
+
+    // Compteurs animés
+    const counters = document.querySelectorAll('.counter');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          const target = +entry.target.innerText;
+          let count = 0;
+          const inc = target / 50;
+          const updateCount = () => {
+            count += inc;
+            if(count < target) {
+              entry.target.innerText = Math.ceil(count);
+              setTimeout(updateCount, 30);
+            } else {
+              entry.target.innerText = target;
+            }
+          };
+          updateCount();
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+    counters.forEach(counter => observer.observe(counter));
+
+    /* RAPPEL FLOTTANT API FORMSPREE */
+    async function envoyerRappel(){
+      const tel = document.getElementById('r-tel').value.trim();
+      const nom = document.getElementById('r-nom').value.trim();
+      const st = document.getElementById('r-status');
+      const btn = document.getElementById('r-btn');
+      
+      if(!tel){ st.style.display='block'; st.style.color='var(--primary-color)'; st.textContent='⚠️ Entrez votre numéro.'; return; }
+      btn.textContent='Envoi...'; btn.disabled=true;
+      
+      try {
+        const res = await fetch('https://formspree.io/f/XXXXXXXX',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify({_subject:'Rappel Express [NOM_ENTREPRISE]', prenom:nom||'Non renseigné', telephone:tel})
+        });
+        st.style.display='block';
+        if(res.ok){ 
+          st.style.color='green'; st.textContent='✅ Reçu ! Nous vous rappelons vite.'; btn.style.display='none'; 
+        } else throw new Error();
+      } catch(e){ 
+        st.style.display='block'; st.style.color='red'; st.textContent='❌ Erreur de connexion.'; btn.textContent='Réessayer'; btn.disabled=false; 
+      }
+    }
+
+    /* DEVIS API FORMSPREE */
+    async function envoyerDevis(){
+      const nom = document.getElementById('f-nom').value.trim();
+      const tel = document.getElementById('f-tel').value.trim();
+      const type = document.getElementById('f-type').value;
+      const msg = document.getElementById('f-msg').value.trim();
+      const st = document.getElementById('form-status');
+      const btn = document.getElementById('form-btn');
+      
+      if(!nom || !tel){ st.style.display='block'; st.style.color='var(--primary-color)'; st.textContent='⚠️ Nom et Téléphone requis.'; return; }
+      btn.textContent='Envoi en cours...'; btn.disabled=true;
+      
+      try {
+        const res = await fetch('https://formspree.io/f/XXXXXXXX',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify({nom:nom, telephone:tel, intervention:type, message:msg, _subject:'Devis [NOM_ENTREPRISE]'})
+        });
+        st.style.display='block';
+        if(res.ok){
+          st.style.color='green'; st.textContent='✅ Demande envoyée avec succès !'; btn.style.display='none';
+          document.getElementById('f-nom').value=''; document.getElementById('f-tel').value=''; document.getElementById('f-msg').value='';
+        } else throw new Error();
+      } catch(e){
+        st.style.display='block'; st.style.color='red'; st.textContent='❌ Erreur de connexion.'; btn.textContent='Réessayer'; btn.disabled=false;
+      }
+    }
+
+    /* GESTION RGPD */
+    function initCookieBanner(){
+      if(!localStorage.getItem('cookie_accepted')) document.getElementById('cookie-banner').style.display='flex';
+      else if(localStorage.getItem('cookie_accepted') === 'true') activerAnalytics();
+    }
+    function accepterCookies(){
+      localStorage.setItem('cookie_accepted', 'true');
+      document.getElementById('cookie-banner').style.display='none';
+      activerAnalytics();
+    }
+    function refuserCookies(){
+      localStorage.setItem('cookie_accepted', 'false');
+      document.getElementById('cookie-banner').style.display='none';
+    }
+    function activerAnalytics(){
+      if(typeof gtag !== 'undefined') gtag('consent','update', {analytics_storage:'granted'});
+    }
+    initCookieBanner();
+  </script>
+</body>
+</html>
